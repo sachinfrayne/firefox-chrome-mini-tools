@@ -1,21 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "AI Translate (Gemini)",
-  "version": "1.3.0",
-  "description": "Translate text on the page, transcribe voice messages and write natural replies using Google Gemini and your own API key.",
+  "name": "Mini Tools",
+  "version": "1.4.0",
+  "description": "Small browser tools: translate pages, transcribe voice messages and write replies with Google Gemini and your own API key, and save screenshots of a page to a local file.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting", "downloads"],
   "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "optional_host_permissions": ["<all_urls>"],
   "background": {
     "service_worker": "background.js",
     "scripts": ["background.js"]
   },
   "action": {
-    "default_title": "AI Translate",
+    "default_title": "Mini Tools",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
@@ -46,6 +47,15 @@
     },
     "translate-page": {
       "description": "Translate the whole page"
+    },
+    "screenshot-visible": {
+      "description": "Screenshot the visible area"
+    },
+    "screenshot-area": {
+      "description": "Screenshot a scrolling area (iframe or box)"
+    },
+    "screenshot-full": {
+      "description": "Screenshot the full page"
     }
   },
   "content_security_policy": {

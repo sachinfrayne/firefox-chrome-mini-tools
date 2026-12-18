@@ -29,6 +29,20 @@ for (const button of document.querySelectorAll("[data-action]")) {
   });
 }
 
+// The scrolling area button only works when the page has an iframe or a
+// scrolling box, so it stays disabled until the background finds one.
+(async () => {
+  const area = document.getElementById("shot-area");
+  area.disabled = true;
+  try {
+    const res = await api.runtime.sendMessage({ type: "count-scroll-areas" });
+    if (res?.count > 0) area.disabled = false;
+    else area.title = "This page has no iframe or scrolling box";
+  } catch (_) {
+    // Keep it disabled if the check fails.
+  }
+})();
+
 document.getElementById("settings").addEventListener("click", () => {
   api.runtime.openOptionsPage();
   window.close();

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshot</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    header {
+      position: sticky; top: 0; z-index: 1;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+      padding: 12px 20px; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .info { flex: 1; min-width: 220px; }
+    h1 { font-size: 15px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    main { padding: 20px; }
+    #preview {
+      display: block; max-width: 100%; margin: 0 auto;
+      border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+    }
+    #preview.actual { max-width: none; }
+    #preview:not([src]) { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="info">
+      <h1 id="title">Screenshot</h1>
+      <p id="status" class="status" role="status">Putting the screenshot together…</p>
+    </div>
+    <div class="actions">
+      <button id="save-png" class="primary" disabled>Save PNG</button>
+      <button id="save-jpg" disabled>Save JPEG</button>
+      <button id="show" hidden>Show in folder</button>
+      <button id="allow" hidden></button>
+    </div>
+  </header>
+  <main>
+    <img id="preview" alt="Screenshot preview" title="Click to switch between fit and actual size">
+  </main>
+  <script src="screenshot.js"></script>
+</body>
+</html>

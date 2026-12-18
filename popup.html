@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>AI Translate</title>
+  <title>Mini Tools</title>
   <link rel="stylesheet" href="shared.css">
   <style>
     body { width: 280px; padding: 12px; }
@@ -12,22 +12,40 @@
     kbd { font: 11px ui-monospace, monospace; color: var(--muted); }
     button.action { display: flex; justify-content: space-between; align-items: center; text-align: left; }
     button.primary kbd { color: inherit; opacity: .8; }
+    section + section { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+    h2 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    h2 svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .trio button { padding: 7px 4px; font-size: 13px; }
+    button:disabled { opacity: .45; cursor: default; }
+    button:disabled:hover { border-color: var(--line); }
   </style>
 </head>
 <body>
-  <div id="lang-wrap">
-    <label for="lang">Translate into</label>
-    <input id="lang" list="langs" autocomplete="off" spellcheck="false">
-    <datalist id="langs"></datalist>
-  </div>
-  <div class="stack">
-    <button class="action primary" data-action="transcribe-voice" autofocus>Transcribe voice message <kbd>Alt+V</kbd></button>
-    <button class="action" data-action="translate-block">Pick a block <kbd>Alt+B</kbd></button>
-    <button class="action" data-action="compose-reply">Write a reply <kbd>Alt+R</kbd></button>
-    <button class="action" data-action="translate-selection">Translate selection <kbd>Alt+T</kbd></button>
-    <button class="action" data-action="translate-page">Translate page</button>
-    <button class="action" data-action="restore-page">Show original</button>
-  </div>
+  <section>
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Translate</h2>
+    <div id="lang-wrap">
+      <label for="lang">Translate into</label>
+      <input id="lang" list="langs" autocomplete="off" spellcheck="false">
+      <datalist id="langs"></datalist>
+    </div>
+    <div class="stack">
+      <button class="action primary" data-action="transcribe-voice" autofocus>Transcribe voice message <kbd>Alt+V</kbd></button>
+      <button class="action" data-action="translate-block">Pick a block <kbd>Alt+B</kbd></button>
+      <button class="action" data-action="compose-reply">Write a reply <kbd>Alt+R</kbd></button>
+      <button class="action" data-action="translate-selection">Translate selection <kbd>Alt+T</kbd></button>
+      <button class="action" data-action="translate-page">Translate page</button>
+      <button class="action" data-action="restore-page">Show original</button>
+    </div>
+  </section>
+  <section>
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Screenshot</h2>
+    <div class="trio">
+      <button data-action="screenshot-visible" title="What is on screen now">Visible</button>
+      <button data-action="screenshot-area" id="shot-area" title="An iframe or scrolling box, in full. Click one if there are several">Scrolling area</button>
+      <button data-action="screenshot-full" title="The whole page, scrolling the page itself (not iframes)">Full page</button>
+    </div>
+  </section>
   <p id="status" class="status err" role="alert"></p>
   <div class="row">
     <span id="key-state" class="hint"></span>
