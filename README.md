@@ -1,15 +1,30 @@
-# AI Translate (Gemini)
+# firefox-chrome-mini-tools
 
-A Chrome and Firefox extension that translates text right on the page using Google Gemini and your own API key. One folder works in both browsers, with no build step.
+Small, single-purpose browser extensions that work in both Chrome and Firefox from one folder, with no build step.
+
+The tool here today is **AI Translate (Gemini)**: an extension that translates text right on the page, transcribes voice messages, and helps you write replies in another language, using Google Gemini and your own API key.
+
+# AI Translate (Gemini)
 
 ## What it does
 
 - **Pick a block**: press `Alt+B` (or use the toolbar button or right-click menu), hover until the block you want is outlined, and click it. The translation appears right next to the block. Up/Down arrows grow or shrink the outlined block, and Esc cancels. Good for chat messages and other text that is awkward to select.
 - **Write a reply**: press `Alt+R` (or click **Reply** on a translation). Type what you want to say in your own language, pick a tone (Casual, Neutral, Formal), and press Enter. Gemini rewrites it the way a native speaker would say it in a chat, not word for word, and shows a literal back-translation under it so you can check the meaning. **Insert** types it into the page's message box (it never sends it for you), **Try again** gives another wording. If you just translated a message, it is used as context so the reply matches its regional variety and vocabulary. The reply language (default Spanish) and default tone are on the settings page.
-- **Transcribe a voice message**: press `Alt+V` (or use the toolbar button or right-click menu), then press play on the voice message. The extension reads the audio the page starts playing, pauses it, and shows the translation with the original transcript under it. **Reply** opens the reply writer with the transcript as context, and **Another** waits for the next message. The audio is sent to Gemini; recordings over about 14 MB are refused.
+- **Transcribe a voice message** (tested on WhatsApp Web only, see below): press `Alt+V` (or use the toolbar button or right-click menu), then press play on the voice message. The extension reads the audio the page starts playing, pauses it, and shows the translation with the original transcript under it. **Reply** opens the reply writer with the transcript as context, and **Another** waits for the next message. The audio is sent to Gemini; recordings over about 14 MB are refused.
 - **Translate selection**: select text, then right-click and choose "Translate selection with Gemini", or press `Alt+T`. The translation appears in a small panel at the top right of the page, with a Copy button.
 - **Translate page**: right-click the page and choose "Translate this page with Gemini", or use the toolbar button. (Chrome allows an extension four default shortcuts, so this one has none; you can assign one yourself.) Text is replaced in place, starting with what is on screen. Run it again to translate content that loaded later.
 - **Show original**: restores the page text.
+
+## What it does not do
+
+- **Voice transcription has only been confirmed on WhatsApp Web.** It works by catching the audio the page starts playing, so it depends on how each site plays its voice messages.
+- **Voice transcription does not work on Facebook (Messenger).** With transcription armed, pressing play on a voice recording in Facebook did not play it, so nothing was captured or transcribed. This is a known issue and is not fixed yet. Other chat sites are untested.
+- It does not send anything for you. **Insert** puts a reply into the message box, and you press send yourself.
+- It does not translate automatically. Nothing happens until you use a shortcut, the toolbar button or the right-click menu, and page translation does not follow new content as it loads (run it again).
+- It does not translate embedded iframes, code blocks, form fields or editable areas, or browser-internal pages (`chrome://`, `about:`, the extension stores).
+- It does not transcribe recordings over about 14 MB, and it stops waiting for a voice message after two minutes.
+- It does not work offline or with any provider other than Google Gemini, and it needs your own Gemini API key.
+- It does not install permanently in regular Firefox without being signed by Mozilla (see Install).
 
 ## Install
 
