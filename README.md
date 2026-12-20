@@ -109,4 +109,4 @@ The text you translate, the replies you draft and the voice messages you transcr
 
 ## License
 
-Copyright 2026 Sachin Frayne. Licensed under the [Apache License, Version 2.0](LICENSE).
+Copyright 2026 Sachin Frayne. Licensed under the [MIT License](LICENSE).
